@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التكية - مجتمع التكيه</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #050811;
+            --bg-card: rgba(13, 21, 39, 0.85);
+            --border-blue: #0088ff;
+            --blue-bright: #00d2ff;
+            --discord-color: #5865F2;
+            --text-main: #e2f1ff;
+            --text-muted: #8ca3c2;
+            --blue-glow: rgba(0, 210, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 136, 255, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 210, 255, 0.12) 0%, transparent 45%),
+                linear-gradient(rgba(0, 136, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 136, 255, 0.05) 1px, transparent 1px),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(0, 210, 255, 0.03)' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 60px 60px;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 50% 50%, transparent 60%, rgba(5, 8, 17, 0.8) 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 3px, rgba(0,0,0,0.1) 3px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        nav, .container, .hero, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid rgba(0, 136, 255, 0.25);
+            background: rgba(5, 8, 17, 0.9);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--blue-bright);
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px var(--blue-glow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--blue-bright);
+            border-bottom: 2px solid var(--border-blue);
+            padding-bottom: 5px;
+            text-shadow: 0 0 10px var(--blue-glow);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, rgba(0, 136, 255, 0.1) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(0, 136, 255, 0.15);
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            color: var(--blue-bright);
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(0, 210, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .game-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .game-tag {
+            background: rgba(0, 136, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: var(--blue-bright);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-blue);
+            padding: 12px 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .stat-box i { font-size: 24px; color: var(--blue-bright); }
+        .stat-box span { font-weight: bold; color: #fff; font-size: 18px; }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 15px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background: rgba(0, 136, 255, 0.08);
+            border: 1px solid rgba(0, 136, 255, 0.3);
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--border-blue);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 0 15px var(--blue-glow);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 136, 255, 0.25);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue-bright);
+            box-shadow: 0 8px 25px var(--blue-glow);
+        }
+
+        .card.founder-card {
+            border: 1px solid var(--blue-bright);
+            background: linear-gradient(180deg, rgba(0, 136, 255, 0.18) 0%, var(--bg-card) 100%);
+            box-shadow: 0 0 15px rgba(0, 136, 255, 0.2);
+        }
+
+        .card .badge-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            color: var(--blue-bright);
+            font-size: 16px;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            margin: 10px auto 15px;
+            border: 2px solid var(--border-blue);
+            padding: 3px;
+            object-fit: cover;
+            background: #09101f;
+        }
+
+        .card h3 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .role-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .role-founder { background: rgba(0, 210, 255, 0.2); color: var(--blue-bright); border: 1px solid var(--border-blue); }
+        .role-member { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            min-height: 36px;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .card-stats strong {
+            display: block;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .sidebar-widget {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 136, 255, 0.25);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-widget h4 {
+            color: var(--blue-bright);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .sidebar-widget p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* كارت الديسكورد الجانبي */
+        .discord-widget {
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.2) 0%, var(--bg-card) 100%);
+            border: 1px solid rgba(88, 101, 242, 0.4);
+            text-align: center;
+        }
+
+        .discord-widget i.fa-discord {
+            font-size: 48px;
+            color: var(--discord-color);
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(88, 101, 242, 0.5);
+        }
+
+        .discord-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--discord-color);
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+        }
+
+        .discord-btn:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.6);
+        }
+
+        .stat-list {
+            list-style: none;
+        }
+
+        .stat-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .stat-list li span { color: #fff; font-weight: bold; }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(0, 136, 255, 0.2);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .rights {
+            margin-top: 8px;
+            color: var(--blue-bright);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fa-solid fa-gamepad"></i> التكية</div>
+        <ul class="nav-links">
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#">المنتدى</a></li>
+            <li><a href="#" class="active">الأعضاء</a></li>
+            <li><a href="#">الفعاليات</a></li>
+            <li><a href="#">المتجر</a></li>
+            <li><a href="#">من نحن</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <p>مرحباً بك في مجتمع الألعاب والسيارات</p>
+        <h1>التـــكــيــة</h1>
+        
+        <div class="game-badges">
+            <span class="game-tag"><i class="fa-solid fa-crosshair"></i> كول اوف ديوتي</span>
+            <span class="game-tag"><i class="fa-solid fa-person-rifle"></i> فورتنايت</span>
+            <span class="game-tag"><i class="fa-solid fa-car-burst"></i> محاكي الحوادث</span>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-box">
+                <i class="fa-regular fa-comments"></i>
+                <div> المواضيع <span>1,248</span></div>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-user-group"></i>
+                <div> الأعضاء <span>14</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <main>
+            <div class="filter-section">
+                <h2><i class="fa-solid fa-users" style="color: var(--blue-bright);"></i> لوحة الأعضاء</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="filterMembers('all')">كل الأعضاء</button>
+                    <button class="tab-btn" onclick="filterMembers('founder')">المؤسسين</button>
+                    <button class="tab-btn" onclick="filterMembers('member')">الأعضاء النشطين</button>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <!-- المؤسسين -->
+                <div class="card founder-card" data-role="founder">
+                    <i class="fa-solid fa-crown badge-icon"></i>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Akaber" class="avatar" alt="أكابر">
+                    <h3>أكابر</h3>
+                    <span class="role-tag role-founder">مؤسس المجتمع</span>
+                    <p class="card-desc">الهيبة لا تُمنح، تُكتسب.</p>
+                    <div class="card-stats">
+                        <div>النقاط<strong>21,120</strong></div>
+                        <div>المشاركات<strong>2,987</strong></div>
+                    </div>
+                </div>
+
+                <div class="card founder-card" data-role="founder">
+                    <i class="fa-solid fa-crown badge-icon"></i>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Kwhf" class="avatar" alt="كوحف">
+                    <h3>كوحف</h3>
+                    <span class="role-tag role-founder">مؤسس المجتمع</span>
+                    <p class="card-desc">لا حدود للشغف.</p>
+                    <div class="card-stats">
+                        <div>النقاط<strong>24,050</strong></div>
+                        <div>المشاركات<strong>3,245</strong></div>
+                    </div>
+                </div>
+
+                <!-- حاتم -->
+                <div class="card" data-role="member">
+                    <i class="fa-solid fa-crosshair badge-icon"></i>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Hatam" class="avatar" alt="حاتم">
+                    <h3>حاتم</h3>
+                    <span class="role-tag role-member">عضو نشط</span>
+                    <p class="card-desc">الهدف دائماً في المرمى.</p>
+                    <div class="card-stats">
+                        <div>النقاط<strong>1,450</strong></div>
+                        <div>المشاركات<strong>115</strong></div>
+                    </div>
+                </div>
+
+                <!-- الأعضاء -->
+                <div class="card" data-role="member">
+                    <i class="fa-solid fa-gear badge-icon"></i>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=AbuLaila" class="avatar" alt="ابو ليلى">
+                    <h3>ابو ليلى</h3>
+                    <span class="role-tag role-member">عضو نشط</span>
+                    <p class="card-desc">من الليل نبدأ الحكاية.</p>
+                    <div class="card-stats">
+                        <div>النقاط<strong>980</strong></div>
+                        <div>المشاركات<strong>98</strong></div>
+                    </div>
+                </div>
+
+                <div class="card" data-role="member">
+                    <i class="fa-solid fa-sparkles badge-icon"></i>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=ElToto" class="avatar" alt="التوتو">
+                    <h3>التوتو</h3>
+                    <span class="role-tag role-member">عضو نشط</span>
+                    <p class="card-desc">بساطة لا تعني ضعف.</p>
+                    <div class="card-stats">
+                        <div>النقاط<strong>720</strong></div>
+                        <div>المشاركات<strong>76</strong></div>
+                    </div>
+                </div>
+
+                <div class="card" data-role="member">
+                    <i class="fa-solid fa-gem badge-icon"></i>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Saloom" class="avatar" alt="سلوم">
+                    <h3>سلوم</h3>
+                    <span class="role-tag role-member">عضو مميز</span>
+                    <p class="card-desc">حكمة في كل كلمة.</p>
+                    <div class="card-stats">
+                        <div>النقاط<strong>1,260</strong></div>
+                        <div>المشاركات<strong>142</strong></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside>
+            <!-- خانة الديسكورد الجانبية (يمين) -->
+            <div class="sidebar-widget discord-widget">
+                <i class="fa-brands fa-discord"></i>
+                <h4 style="justify-content: center; color: #fff;">سيرفر الديسكورد</h4>
+                <p>انضم إلينا الآن للعب والفعاليات اليومية!</p>
+                <a href="https://discord.gg/FHX7QzBH" target="_blank" class="discord-btn">
+                    <i class="fa-brands fa-discord"></i> الانضمام إلى السيرفر
+                </a>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4><i class="fa-solid fa-gamepad"></i> نبذة عن التكية</h4>
+                <p>سيرفر ومجتمع التكية لمحبين التجمع، ألعاب الشوتر مثل كول اوف ديوتي وفورتنايت، ومحاكاة الحوادث والتطعيس.</p>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4>إحصائيات سريعة</h4>
+                <ul class="stat-list">
+                    <li>المجموع الكلي للأعضاء <span>14</span></li>
+                    <li>المواضيع الكلية <span>1,248</span></li>
+                    <li>المشاركات الكلية <span>8,657</span></li>
+                    <li>الأعضاء المتصلين الآن <span style="color: #00d2ff;">● 7</span></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>في التكية، نرتقي بأفكارنا ونبني مجتمعنا.</p>
+        <div class="rights">تم صنع هذا الموقع من قبل أكابر</div>
+    </footer>
+
+    <script>
+        function filterMembers(role) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (role === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.getAttribute('data-role') === role) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
